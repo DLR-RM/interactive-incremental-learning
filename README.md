@@ -1,10 +1,11 @@
-# Interactive incremental learning of generalizable skills with local trajectory modulation
+# Interactive incremental learning of generalizable skills with local trajectory modulation (LOCI)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Paper: IEEE RA-L](https://img.shields.io/badge/IEEE%20RA--L-2025-00629B.svg)](https://doi.org/10.1109/LRA.2025.3542209)
+[![arXiv](https://img.shields.io/badge/arXiv-2409.05655-b31b1b.svg)](https://arxiv.org/abs/2409.05655)
+[![Code Ocean](https://img.shields.io/badge/Code%20Ocean-runnable%20capsule-1e88e5.svg)](https://codeocean.com/capsule/8507850/tree)
 [![CI](https://github.com/DLR-RM/interactive-incremental-learning/actions/workflows/ci.yml/badge.svg)](https://github.com/DLR-RM/interactive-incremental-learning/actions/workflows/ci.yml)
-
-<base target="_blank">
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Authors: [Markus Knauer](https://markusknauer.github.io/), Alin Albu-Schäffer, Freek Stulp, and João Silvério
 
@@ -13,14 +14,14 @@ Research Scientist @ German Aerospace Center (DLR), Institute of Robotics and Me
 Doctoral candidate & Teaching Assistant @ Technical University of Munich (TUM), Germany.
 
 This repository contains the code to reproduce the experiments from our RA-L paper.
+An earlier version was a spotlight presentation at the CoRL 2024 CoRoboLearn workshop.
 
-If you are interested, you can find similar projects on [https://markusknauer.github.io](https://markusknauer.github.io/)
+**[Project page](https://markusknauer.github.io/projects/loci/)** | [IEEE paper](https://doi.org/10.1109/LRA.2025.3542209) | [arXiv paper](https://arxiv.org/abs/2409.05655) | [DLR elib](https://elib.dlr.de/212796/) | [Runnable capsule on Code Ocean](https://codeocean.com/capsule/8507850/tree) | [YouTube](https://youtu.be/nqigz0l1syA)
 
-[RA-L paper](https://ieeexplore.ieee.org/document/10887119/) | [ArXiv paper](https://arxiv.org/abs/2409.05655) | [ELIB paper](https://elib.dlr.de/212796/) | [YouTube](https://youtu.be/nqigz0l1syA)
+More projects on interactive robot learning: [markusknauer.github.io](https://markusknauer.github.io/)
 
 
 ## Video (Link to YouTube)
-*Ctrl+Click to open links in a new tab*
 
 <div align="center">
   <a href="https://www.youtube.com/watch?v=nqigz0l1syA" target="_blank"><img src="images/Thumbnail.jpg" hspace="3%" vspace="60px"></a>
@@ -42,7 +43,15 @@ The problem of generalization in learning from demonstration (LfD) has received 
 
 ## Setup
 
-Create and activate the conda environment:
+Either install with pip (Python 3.10–3.13):
+
+```bash
+git clone https://github.com/DLR-RM/interactive-incremental-learning.git
+cd interactive-incremental-learning
+pip install -e .
+```
+
+or create and activate the conda environment:
 
 ```bash
 conda env create -f requirements.yaml
@@ -50,6 +59,7 @@ conda activate tpkmp
 ```
 
 If you don't have conda installed, follow the [installation guide](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html).
+To run the experiments without installing anything, use the [runnable capsule on Code Ocean](https://codeocean.com/capsule/8507850/tree).
 
 
 ## Running the Experiments
@@ -77,6 +87,14 @@ python interactive_incremental_learning/main.py --experiment 3 --plot
 ```
 
 See [experiments/README.md](interactive_incremental_learning/experiments/README.md) for expected outputs and detailed descriptions.
+
+## Follow-up work
+
+The task-parameterized KMP implementation in this repository is the basis of later work:
+- [IROSA](https://github.com/DLR-RM/IROSA) ([project page](https://markusknauer.github.io/projects/irosa/)) — adapting skills through natural language with a tool-based LLM architecture
+- [CLASP](https://markusknauer.github.io/projects/clasp/) — language-driven selection and composition of task-parameterized skills
+- [MOMO](https://markusknauer.github.io/projects/momo/) — its kinesthetic via-point modulation builds on this code
+- [Riemannian KMP](https://markusknauer.github.io/projects/riemannian-kmp/) (IEEE T-RL 2026) — uses this implementation as the baseline for rotated task frames
 
 ## Tests
 

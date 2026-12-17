@@ -27,8 +27,7 @@ pip install -e ".[tests]"
 ## Code Style
 
 This project uses:
-- **[Black](https://github.com/psf/black)** for code formatting (line length: 127)
-- **[Ruff](https://github.com/astral-sh/ruff)** for linting
+- **[Ruff](https://github.com/astral-sh/ruff)** for linting and formatting (line length: 127)
 - **[mypy](https://mypy-lang.org/)** for static type checking
 
 Run all checks before submitting a PR:

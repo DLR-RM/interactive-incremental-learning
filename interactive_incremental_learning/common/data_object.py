@@ -140,7 +140,7 @@ def assert_list_of_input_types(value: Any) -> list[InputType]:
     if isinstance(value, list):
         if not all(isinstance(ele, InputType) for ele in value):
             raise TypeError(
-                f"If a list is given all values must be InputType: {value}, " f"{[type(e) is InputType for e in value]}"
+                f"If a list is given all values must be InputType: {value}, {[type(e) is InputType for e in value]}"
             )
         return value
     else:

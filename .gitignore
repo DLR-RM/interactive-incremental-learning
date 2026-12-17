@@ -134,3 +134,6 @@ dmypy.json
 
 # Generated experiment output SVGs
 interactive_incremental_learning/experiments/*.svg
+
+# macOS
+.DS_Store

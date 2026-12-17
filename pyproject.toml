@@ -1,5 +1,53 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interactive_incremental_learning"
+dynamic = ["version"]
+description = "LOCI: interactive incremental learning of generalizable robot skills with local trajectory modulation (IEEE RA-L 2025)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Markus Knauer", email = "markus.knauer@dlr.de" }]
+keywords = ["interactive learning", "incremental learning", "continual learning", "robot learning", "movement primitives"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "numpy>=1.20,<3.0",
+    "scipy>=1.0,<3.0",
+    "scikit-learn>=1.0,<3.0",
+    "matplotlib>=3.0,<4.0",
+    "seaborn>=0.12,<1.0",
+]
+
+[project.optional-dependencies]
+tests = ["pytest", "pytest-cov", "pytest-env", "pytest-xdist", "mypy", "ruff>=0.9.0"]
+
+[project.urls]
+Homepage = "https://markusknauer.github.io/projects/loci/"
+Code = "https://github.com/DLR-RM/interactive-incremental-learning"
+Paper = "https://doi.org/10.1109/LRA.2025.3542209"
+ArXiv = "https://arxiv.org/abs/2409.05655"
+"Code Ocean" = "https://codeocean.com/capsule/8507850/tree"
+Video = "https://youtu.be/nqigz0l1syA"
+
+[tool.setuptools.dynamic]
+version = { file = "interactive_incremental_learning/version.txt" }
+
+[tool.setuptools.packages.find]
+include = ["interactive_incremental_learning*"]
+
+[tool.setuptools.package-data]
+interactive_incremental_learning = ["data/*.pickle", "version.txt"]
+
 [tool.ruff]
-# Same as Black.
+# Line length shared with the ruff formatter
 line-length = 127
 # Assume Python 3.10
 target-version = "py310"
@@ -9,7 +57,9 @@ target-version = "py310"
 select = ["E", "F", "B", "UP", "C90", "RUF"]
 # B028: Ignore explicit stacklevel`
 # RUF013: Too many false positives (implicit optional)
-ignore = ["B028", "RUF013"]
+# B905: zip() without strict= — adding strict=True would change runtime behaviour of the
+#       paper experiments (raise instead of truncate), so it is deliberately left as is
+ignore = ["B028", "RUF013", "B905"]
 
 [tool.ruff.lint.per-file-ignores]
 # ClassVar, implicit optional check not needed for tests
@@ -18,18 +68,6 @@ ignore = ["B028", "RUF013"]
 [tool.ruff.lint.mccabe]
 # Unlike Flake8, default to a complexity level of 10.
 max-complexity = 15
-
-[tool.black]
-line-length = 127
-
-[tool.isort]
-profile = "black"
-line_length = 127
-src_paths = ["interactive_incremental_learning"]
-
-[tool.pytype]
-inputs = ["interactive_incremental_learning"]
-disable = []
 
 [tool.mypy]
 ignore_missing_imports = true
@@ -48,7 +86,6 @@ disable_warnings = ["couldnt-parse"]
 branch = false
 omit = [
 	"tests/*",
-	"setup.py"
 ]
 
 [tool.coverage.report]

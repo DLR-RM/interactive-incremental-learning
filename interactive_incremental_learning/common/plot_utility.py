@@ -34,6 +34,7 @@ import matplotlib as mpl
 import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.figure import Figure
 
 if TYPE_CHECKING:
     # Prevent circular imports
@@ -47,7 +48,7 @@ class PlotUtility:
 
     colors: ClassVar[list[str]] = ["navy", "turquoise", "darkorange"]
     inited = False
-    figure = None
+    figure: ClassVar[Figure | None] = None
     plot_gmm_and_gmr = True
     amount_of_demos = -1
 

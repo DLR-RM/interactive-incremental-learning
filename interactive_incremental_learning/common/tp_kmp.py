@@ -246,7 +246,6 @@ class TPKMP:
         if all(key in self.output_data_structure for key in ORIENTATION_QUAT_W_LAST) or all(
             key in self.output_data_structure for key in ORIENTATION_VECTOR_6D
         ):
-
             dim = self.nb_dim_out
             N = sigma_pred[0].shape[0] // dim
 
