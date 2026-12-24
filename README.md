@@ -9,9 +9,10 @@
 
 Authors: [Markus Knauer](https://markusknauer.github.io/), Alin Albu-Schäffer, Freek Stulp, and João Silvério
 
-Responsible: Markus Knauer (markus.knauer@dlr.de)
-Research Scientist @ German Aerospace Center (DLR), Institute of Robotics and Mechatronics, Munich, Germany &
+Responsible: Markus Knauer (m.knauer@tum.de)
+Senior ML Engineer @ [Athenyx Robotics](https://athenyxrobotics.com/) &
 Doctoral candidate & Teaching Assistant @ Technical University of Munich (TUM), Germany.
+This work was done at the German Aerospace Center (DLR), Institute of Robotics and Mechatronics.
 
 This repository contains the code to reproduce the experiments from our RA-L paper.
 An earlier version was a spotlight presentation at the CoRL 2024 CoRoboLearn workshop.
