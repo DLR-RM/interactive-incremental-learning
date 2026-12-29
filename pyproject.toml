@@ -9,7 +9,7 @@ description = "LOCI: interactive incremental learning of generalizable robot ski
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
-authors = [{ name = "Markus Knauer", email = "markus.knauer@dlr.de" }]
+authors = [{ name = "Markus Knauer", email = "m.knauer@tum.de" }]
 keywords = ["interactive learning", "incremental learning", "continual learning", "robot learning", "movement primitives"]
 classifiers = [
     "Programming Language :: Python :: 3",

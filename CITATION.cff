@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Knauer
     given-names: Markus
-    email: markus.knauer@dlr.de
+    email: m.knauer@tum.de
     affiliation: "German Aerospace Center (DLR), Institute of Robotics and Mechatronics"
     orcid: "https://orcid.org/0000-0001-8229-9410"
   - family-names: Albu-Schäffer
