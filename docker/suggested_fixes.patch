@@ -1,0 +1,46 @@
+--- a/interactive_incremental_learning/experiments/adding_via_points.py
++++ b/interactive_incremental_learning/experiments/adding_via_points.py
+@@ -52,7 +52,7 @@
+ 
+     add_new_frame_in_between: bool = True
+ 
+-    frames_data = np.array([[0.3294, 0.5512, 0.1555, 1.0, 0.0, 0.0, 0.0], [-0.107, -0.6954, 0.0672, 0.707, 0.0, 0.0, -0.707]])
++    frames_data = np.array([[0.3294, 0.5512, 0.1555, 0.0, 1.0, 0.0, 0.0], [-0.107, -0.6954, 0.0672, 0.0, 0.707, -0.707, 0.0]])
+ 
+ 
+ class AddViaPointsExperiment:
+@@ -109,9 +109,9 @@
+ 
+         via_local_to_frame2 = []
+         for via_point in via_point_list_global:
+-            # Get the first frame from frames_used_for_demonstrations[1] for frame 1
+-            frame_1 = frames_used_for_demonstrations[1].get_rows([0])
+-            via_local_to_frame2.append(via_point.map_to_different_data_object(frame_1))
++            # Box 2 (row 1) of the frames used for the prediction
++            frame_2 = DataObject(experiment_config.frames_data[[1]], params.frames_data_structure, DataObjectType.ARRAY_2D)
++            via_local_to_frame2.append(via_point.map_to_different_data_object(frame_2))
+         tp_kmp_model.add_via_points_locally_to_kmp(
+             kmp_idx=1, time_stamps_for_insertions=[0.8, 0.81, 0.82], via_local=via_local_to_frame2, variance=1e-8
+         )
+--- a/interactive_incremental_learning/experiments/generalization.py
++++ b/interactive_incremental_learning/experiments/generalization.py
+@@ -49,7 +49,7 @@
+ 
+     add_new_frame_in_between: bool = True
+ 
+-    frames_data = np.array([[0.3294, 0.5512, 0.1555, 1.0, 0.0, 0.0, 0.0], [-0.107, -0.6954, 0.0672, 0.707, 0.0, 0.0, -0.707]])
++    frames_data = np.array([[0.3294, 0.5512, 0.1555, 0.0, 1.0, 0.0, 0.0], [-0.107, -0.6954, 0.0672, 0.0, 0.707, -0.707, 0.0]])
+ 
+ 
+ class GeneralizationExperiment:
+--- a/interactive_incremental_learning/experiments/adding_frames.py
++++ b/interactive_incremental_learning/experiments/adding_frames.py
+@@ -47,7 +47,7 @@
+ 
+     end_time_stamp: float = 1.0
+ 
+-    frames_data = np.array([[0.3294, 0.5512, 0.1555, 1.0, 0.0, 0.0, 0.0], [-0.107, -0.6954, 0.0672, 0.707, 0.0, 0.0, -0.707]])
++    frames_data = np.array([[0.3294, 0.5512, 0.1555, 0.0, 1.0, 0.0, 0.0], [-0.107, -0.6954, 0.0672, 0.0, 0.707, -0.707, 0.0]])
+     # camera close to robot base to scan ring before measuring station, Original used for videos
+     frame_position_in_between: ClassVar[list[float]] = [
+         0.3989,
