@@ -72,10 +72,8 @@ for name, frames in (("frames_data as coded", coded), ("z axis turned down", tur
         del model
         dist = 1e3 * np.linalg.norm(path[:, :3] - VIA1[:3], axis=1)
         at = [int(abs(T1 - t).argmin()) for t in (0.8, 0.81, 0.82)]
-        print(
-            between = dist[at[0] : at[2] + 1].max()
-            print(f"[exp1] mapped with {how}: distance {np.round(dist[at], 1)} mm; between them up to {between:.1f} mm")
-        )
+        between = dist[at[0] : at[2] + 1].max()
+        print(f"[exp1] mapped with {how}: distance {np.round(dist[at], 1)} mm; between them up to {between:.1f} mm")
 del trained
 
 for length in (0.1, 0.2, 0.3):
@@ -92,7 +90,5 @@ for length in (0.1, 0.2, 0.3):
         split = _compute_stiffness(model, T2, obj(frames), CFG)[2]
         del model
         gap = (T2 > 1) & (T2 < 1.1)
-        print(
-            low = 100 * split[gap].min() / split.max()
-            print(f"[exp3] l={length}, via-point in {how}: split stiffness between t=1 and 1.1 falls to {low:.1f} %")
-        )
+        low = 100 * split[gap].min() / split.max()
+        print(f"[exp3] l={length}, via-point in {how}: split stiffness between t=1 and 1.1 falls to {low:.1f} %")
