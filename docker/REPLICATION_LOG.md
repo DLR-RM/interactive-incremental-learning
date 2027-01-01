@@ -138,7 +138,7 @@ docker run --rm --init --network none osrr/dlr-rm__interactive-incremental-learn
 
 ## Test of this branch (2027-01-01)
 On a second computer (CPU only, 2 cores, 16 GB), at beb1b44, which is still the current `main`. In this branch all files are
-under `docker/`; the scripts are those of the log with other formatting (`ruff format`, your settings), plus
+under `docker/`; the scripts are those of the log with other formatting (`ruff format`, settings of the repository), plus
 `docker/demo/frame_checks.py` and `docker/suggested_fixes.patch` (not applied in the image).
 
 - Tests: 33 passed. Demo: every criterion has the same outcome and the same numbers as above (C2, C5, E1 and G fail), 4 min 41 s.
