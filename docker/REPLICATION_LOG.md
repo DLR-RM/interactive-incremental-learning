@@ -141,8 +141,10 @@ On a second computer (CPU only, 2 cores, 16 GB), at beb1b44, which is still the 
 under `docker/`; the scripts are those of the log with other formatting (`ruff format`, settings of the repository), plus
 `docker/demo/frame_checks.py` and `docker/suggested_fixes.patch` (not applied in the image).
 
-- Tests: 33 passed. Demo: every criterion has the same outcome and the same numbers as above (C2, C5, E1 and G fail), 4 min 41 s.
-  `extra_checks.py`: same numbers, 10 min.
+- Tests: 33 passed. Demo: every criterion has the same outcome as above (C2, C5, E1 and G fail) and the same numbers, except small
+  rounding differences in G (epistemic 1.4 instead of 1.9 %), about 5 min.
+  `extra_checks.py`: same numbers, 10 min. `frame_checks.py`: 7 min.
+- Tests, demo and `frame_checks.py` were run once more from a fresh clone of this branch, with the same results; `extra_checks.py` was not repeated there.
 - The numbers were computed again from the saved arrays with a separate script: Fig. 7 left 3.0 / 1.8 / 2.0 %, right 40.8 / 43.2 /
   45.5 %; plateau 666 against 453; Fig. 8 minimum before the via-point 0 / 59 / 88 %; experiment 1 misses the point by 1231 / 1230 / 1227 mm
   at t = 0.80 / 0.81 / 0.82 (29 to 30 mm before); experiment 2 meets its point within 0.36 mm.
@@ -151,6 +153,7 @@ under `docker/`; the scripts are those of the log with other formatting (`ruff f
 
 Corrections to the text above:
 - "Within 1.5 mm" for the corrected via-point of experiment 1 is the value at t = 0.81. At 0.80 and 0.82 it is 2.7 and 4.2 mm.
+  Between the three via-points the corrected path still moves up to 65 mm away (36 mm if the z axes are turned down too, see below).
 - The paper's experiment 1 adds its via-points in the frame of box 1. The script's example is near box 2, so it is not the paper's case.
 - The position of the via-point of experiment 3 does not change the stiffness (curves identical with the same global point in both
   frames), so the 1.0 m between the two targets has no effect on Fig. 8. What matters is that it is added to both frames: with the
